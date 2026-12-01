@@ -12,6 +12,8 @@
 # any segment; the audio is encoded once and copied, for the same reason.
 # -level and -refs: x264 veryslow takes 16 references, which is level 5.0 at 720p
 # and more than a phone decoder promises.
+# The small AV1 is 576 and not 540: an AMD 780M decoding 540-line AV1 in hardware
+# paints the top 8 rows green (Chrome, 2026-12-01). 576 and 720 are clean.
 set -euo pipefail
 SRC="$1"; NAME="$2"; WORK="${3:-$(mktemp -d)}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -25,10 +27,10 @@ cd "$WORK"
 [ -s a.m4a ]     || $F -i "$SRC" -vn -t "$LEN" -af "afade=t=in:d=0.05,afade=t=out:st=$FADE:d=1.5" -c:a aac -b:a 128k a.m4a
 [ -s h540.mp4 ]  || $F -i "$SRC" -an -t "$LEN" -vf "scale=960:-2:flags=lanczos,fps=30" $X264 -crf 31 -level 3.1 -refs 4 -g 120 -keyint_min 120 -maxrate 2500k -bufsize 5000k h540.mp4
 [ -s h720.mp4 ]  || $F -i "$SRC" -an -t "$LEN" -vf "scale=1280:-2:flags=lanczos,fps=30" $X264 -crf 30 -level 3.1 -refs 4 -g 120 -keyint_min 120 -maxrate 5000k -bufsize 10000k h720.mp4
-[ -s a540.mp4 ]  || $F -i "$SRC" -an -t "$LEN" -vf "scale=960:-2:flags=lanczos,fps=30" $AV1 -crf 54 a540.mp4
+[ -s a576.mp4 ]  || $F -i "$SRC" -an -t "$LEN" -vf "scale=1024:-2:flags=lanczos,fps=30" $AV1 -crf 54 a576.mp4
 [ -s a720.mp4 ]  || $F -i "$SRC" -an -t "$LEN" -vf "scale=1280:-2:flags=lanczos,fps=30" $AV1 -crf 52 a720.mp4
 mkdir -p "$OUT"
-for v in h540 h720 a540 a720; do
+for v in h540 h720 a576 a720; do
   # Segments are named .mp4 (they are), which git and the hosts already know.
   (cd "$OUT" && $F -i "$WORK/$v.mp4" -i "$WORK/a.m4a" -map 0:v -map 1:a -c copy -f hls -hls_time 4 \
     -hls_playlist_type vod -hls_segment_type fmp4 -hls_flags independent_segments \
@@ -48,9 +50,9 @@ def inf(v, size, codec, fps):
             f'FRAME-RATE={fps}.000,CODECS="{codec},mp4a.40.2"\n{v}.m3u8\n')
 h540 = inf("h540", "960x540", "avc1.64001f", 30)
 h720 = inf("h720", "1280x720", "avc1.64001f", 30)
-a540 = inf("a540", "960x540", "av01.0.04M.10", 30)
+a576 = inf("a576", "1024x576", "av01.0.04M.10", 30)
 a720 = inf("a720", "1280x720", "av01.0.05M.10", 30)
-for name, body in (("av1", a720 + a540), ("h264", h720 + h540), ("phone", h540)):
+for name, body in (("av1", a720 + a576), ("h264", h720 + h540), ("phone", h540)):
     open(f"{out}/{name}.m3u8", "w", encoding="utf-8", newline="\n").write(
         "#EXTM3U\n#EXT-X-VERSION:7\n#EXT-X-INDEPENDENT-SEGMENTS\n" + body)
 PY
