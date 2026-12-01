@@ -207,11 +207,10 @@ WebGL hero trails); that stylesheet is in git before that date.
 A piano-studio render (a skeleton playing a nocturne), looped, 16:9, muted until the Sound button (`.herosound`) is
 pressed, with a caption and the CC BY credits for the skeleton mesh and the
 piano samples as `.herocap` - licence terms, which stay while the video does: `site/assets/hero-video.js` and
-`assets/nocturne-v9/` / `hero-nocturne-v9.webp`. Since 2026-12-01 it is the
-whole 2:01 clip of the v9.0 render at 60 fps, cut into 4-second HLS segments
-because one file of it is over publish.sh's 50 MB (the header of the script
-has the versions; `hero_hls.sh` makes them; about 160 MB in all, and a
-replaced film stays in git history). The band is now
+`assets/nocturne-v9-30/` / `hero-nocturne-v9.webp`. Since 2026-12-01 it is the
+whole 2:01 clip of the v9.0 render at 720p30 (1080p60 for its first hours), cut into 4-second HLS
+segments (the header of the script has the versions; `hero_hls.sh` makes
+them; about 110 MB in all, and a replaced film stays in git history). The band is now
 min(viewport less navband, width x 9/16), not the whole first screen; the
 reasons, and what carried over from `hero.js`, are in that file's header.
 `hero.js` is kept in `assets/` and no longer loaded, so the paragraphs below
