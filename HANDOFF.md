@@ -207,7 +207,10 @@ WebGL hero trails); that stylesheet is in git before that date.
 A piano-studio render (a skeleton playing a nocturne), looped, 16:9, muted until the Sound button (`.herosound`) is
 pressed, with a caption and the CC BY credits for the skeleton mesh and the
 piano samples as `.herocap` - licence terms, which stay while the video does: `site/assets/hero-video.js` and
-`assets/nocturne-v9-30/` / `hero-nocturne-v9.webp`. Since 2026-12-01 it is the
+`assets/nocturne-v9-30/` / `hero-nocturne-v9.webp`. Scrolling no longer fades or
+pauses it, the Sound button stays on screen and the loop dissolves to its first
+frame (2026-12-01; the version before is the tag `hero-v1-fade`, here and in the
+Pages repository). Since 2026-12-01 it is the
 whole 2:01 clip of the v9.0 render at 720p30 (1080p60 for its first hours), cut into 4-second HLS
 segments (the header of the script has the versions; `hero_hls.sh` makes
 them; about 110 MB in all, and a replaced film stays in git history). The band is now
