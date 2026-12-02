@@ -207,7 +207,7 @@ WebGL hero trails); that stylesheet is in git before that date.
 A piano-studio render (a skeleton playing a nocturne), looped, 16:9, muted until the Sound button (`.herosound`) is
 pressed, with a caption and the CC BY credits for the skeleton mesh and the
 piano samples as `.herocap` - licence terms, which stay while the video does: `site/assets/hero-video.js` and
-`assets/nocturne-v9-30/` / `hero-nocturne-v9.webp`. Scrolling no longer fades or
+`assets/nocturne-rust2-24/` / `hero-nocturne-rust2.webp` (since 2026-12-02: the 2:13 rust-demo v2 render, 720p24 at the render's own frame rate; `FPS=24 LEN=133 FADE=131.5 ./hero_hls.sh ...`; before it, `nocturne-v9-30`, in git history). Scrolling no longer fades or
 pauses it, the Sound button stays on screen and the loop dissolves to its first
 frame (2026-12-01; the version before is the tag `hero-v1-fade`, here and in the
 Pages repository). Since 2026-12-01 it is the
