@@ -1,5 +1,14 @@
 # CLAUDE.md - andrewsilvestri.com source tree
 
+## site/ is the master copy (2026-12-04, Andrew's decision)
+
+Andrew edits the site with the Site Editor app (`C:\Users\dasil\Code\site-editor`),
+which writes straight into `site/*.html` and adds media under `site/assets/media/`.
+The per-page generators (`*/update_page.py`, `rebuild_nav.py`, etc.) are retired for
+page text: re-running one would overwrite his edits. Drift reported by
+`tests/test_generators.py` is expected and is not a failure. Change a page by
+editing `site/` directly.
+
 ## Who does what
 
 - Andrew does not edit the site. Terminals do the work and verify their own
