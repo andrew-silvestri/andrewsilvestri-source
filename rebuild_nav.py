@@ -113,20 +113,16 @@ NAV = [
     # order inside each group. New gas pages go in Gas, new power pages in
     # Power. A Tools group, for calculators, goes between Power and Climate
     # when its first page exists - never as an empty dropdown (packet QN).
-    ("Gas", [
+    # ENERGY REPLACES GAS AND POWER, 2026-12-04, Andrew's request.
+    ("Energy", [
         # R3, 2026-10-23: "Lost gas" replaces "What a meter's error is worth"
         # (meter.html) in its place. meter.html and meter-app.html are now
         # redirect stubs to lostgas.html (noindex); the meter model ships as
         # meter-code.zip from lostgas.html's appendix and code.html.
-        ("Lost gas", "lostgas.html"),
-        ("Pipeline capacity", "takeaway.html"),
         # Q12, 2026-10-24: the Winter Storm Uri bonds (D-18: new gas pages go in Gas).
         ("Storm-cost bonds", "uri.html"),
         # Q11, 2026-10-25: ethane rejection, an archived EIA record (D-60 C; D-18: gas pages in Gas).
         ("Ethane rejection", "ethane.html"),
-    ]),
-    ("Power", [
-        ("Electric boiler break-even", "heat.html"),
         # UNLISTED 2026-10-22 (D-39, packet R0 section 2): storage, climate-cost,
         # longevity, beauty and skyline left the bar and the home index while
         # their rework or repair runs (R4, R5). Their URLs and apps keep
@@ -167,9 +163,7 @@ NAV = [
         ("Food footprints", "climate-cost.html"),
         # algae lane, 2026-11-13: carbon fixed by algae against carbon kept out of the air; a
         # climate question (carbon removal), so Climate.
-        ("Algae carbon", "algae.html"),
         # sustainable-messaging lane, 2026-11-13: what moved people toward lower-carbon choices, and by how much.
-        ("Climate messaging", "messaging.html"),
         # climate-dissonance lane, 2026-11-13: what Europeans say they do against climate change, set
         # beside the tonnes each action saves. Label is the page's <title>.
         ("Climate effort", "dissonance.html"),
@@ -251,13 +245,11 @@ NAV = [
     ("Science", [
         ("Longevity quotient", "longevity.html"),
         ("Endangered-bird research", "beauty.html"),
-        ("Plate motion", "continents.html"),
         # great-filter lane, 2026-11-13: the chain of steps from chemistry to radio and which could be
         # the Great Filter. Other: not an energy page. Label is the page's <title>.
         ("The Great Filter", "greatfilter.html"),
         # origins-of-life lane, 2026-11-13: membrane gradients from the origin of life to pain and set points.
         # Other: not an energy-industry page. Label is the page's <title>.
-        ("The gradient of life", "origins.html"),
         # scales lane, 2026-11-13: power per kilogram from bacteria to stars, and which cross-scale laws
         # hold. In Other: no tab holds biology or astronomy (lane DECISIONS D4).
         ("Scales", "scales.html"),
@@ -267,30 +259,29 @@ NAV = [
     ]),
     ("Society &amp; Health", [
         # safety-nets lane, 2026-11-07: unemployment insurance's reach (non-energy pages go in Other).
-        ("Unemployment insurance", "safetynet.html"),
         # Lane lost-einsteins, 2026-11-07: the IQ cost of lead from gasoline. Other, not Gas:
         # the subject is a health loss, and Gas holds the gas-industry pages (D-18).
         ("Leaded gasoline", "lead.html"),
         # chain-reactions lane, 2026-11-07: one clause of the 1990 Clean Air Act through three orders of
         # effects. In Other, not Gas (natural gas pages) or Climate (heading held): lane DECISIONS D1.
-        ("Oxygenated gasoline", "oxygen.html"),
         # space-depression lane, 2026-11-13: where the evidence on mood in spaceflight comes from. Other: a
         # health topic, not an energy one. Label is the page's <title>.
         ("Depression in space", "space-depression.html"),
         # night-shift lane (batch 2), 2026-11-13: night workers' day in the ATUS diaries against everyone
         # else's and the body clock. Other: a health and work page, not energy.
-        ("Night work", "nightshift.html"),
         # sub3-marathon lane, 2026-11-13: what a sub-3-hour marathon takes, from Berlin results. Other:
         # not an energy page (lane DECISIONS D3).
         ("The sub-3 marathon", "sub3.html"),
     ]),
-    ("Other", [
+    # ART REPLACES OTHER, 2026-12-04, Andrew's request.
+    # ARCHIVED 2026-12-04 (Andrew): aiweb, nightshift, origins, continents, messaging,
+    # algae, heat, takeaway, safetynet, oxygen, lostgas - unlisted from bar and index; files still serve.
+    ("Art", [
         ("Skyline sonification", "skyline.html"),
         # page/perfidy, 2026-11-07: the Perfidy type family. Label is the page's <title>.
         ("Perfidy", "perfidy.html"),
         # ai-web lane, 2026-11-14: five predicted futures for the web set against measurements. Other, at
         # Andrew's choice (2026-11-14). Label is the page's <title>.
-        ("The web after AI", "aiweb.html"),
     ]),
     # "Code" (code.html) stood here until 2026-11-14: Andrew took the Code page,
     # every article's "The code" section and the source downloads off the site.
